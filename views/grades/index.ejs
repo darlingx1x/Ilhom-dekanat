@@ -1,0 +1,99 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="h2 mb-0">
+                <i class="fas fa-chart-line text-warning me-2"></i>
+                Управление оценками
+            </h1>
+            <p class="text-muted">Просмотр и управление оценками студентов</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="/grades/new" class="btn btn-warning">
+                <i class="fas fa-plus me-2"></i>Добавить оценку
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">
+                <i class="fas fa-list me-2"></i>
+                Список оценок (<%= grades.length %>)
+            </h5>
+        </div>
+        
+        <div class="card-body p-0">
+            <% if (grades.length === 0) { %>
+                <div class="text-center py-5">
+                    <i class="fas fa-chart-line text-muted" style="font-size: 4rem;"></i>
+                    <h4 class="text-muted mt-3">Оценки не найдены</h4>
+                    <p class="text-muted">Добавьте первую оценку в систему</p>
+                    <a href="/grades/new" class="btn btn-warning">
+                        <i class="fas fa-plus me-2"></i>Добавить оценку
+                    </a>
+                </div>
+            <% } else { %>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Студент</th>
+                                <th>№ студента</th>
+                                <th>Предмет</th>
+                                <th>Оценка</th>
+                                <th>Тип</th>
+                                <th>Дата</th>
+                                <th class="text-center">Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% grades.forEach(grade => { %>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-circle bg-warning text-dark me-2">
+                                                <%= grade.student_name.charAt(0).toUpperCase() %>
+                                            </div>
+                                            <strong><%= grade.student_name %></strong>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-primary"><%= grade.student_id %></span>
+                                    </td>
+                                    <td><%= grade.subject_name %></td>
+                                    <td>
+                                        <% 
+                                        let gradeClass = 'bg-secondary';
+                                        if (grade.grade >= 90) gradeClass = 'bg-success';
+                                        else if (grade.grade >= 80) gradeClass = 'bg-info';
+                                        else if (grade.grade >= 70) gradeClass = 'bg-warning text-dark';
+                                        else if (grade.grade >= 60) gradeClass = 'bg-danger';
+                                        %>
+                                        <span class="badge <%= gradeClass %>"><%= grade.grade %></span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light text-dark"><%= grade.grade_type %></span>
+                                    </td>
+                                    <td>
+                                        <%= new Date(grade.date_recorded).toLocaleDateString('ru-RU') %>
+                                    </td>
+                                    <td class="text-center">
+                                        <button type="button" 
+                                                class="btn btn-sm btn-outline-danger" 
+                                                title="Удалить">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

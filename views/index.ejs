@@ -1,0 +1,226 @@
+<%- include('partials/header') %>
+
+<div class="container">
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="hero-section text-center py-5 rounded-4 bg-gradient-primary text-white">
+                <div class="container">
+                    <h1 class="display-4 fw-bold mb-3">
+                        <i class="fas fa-graduation-cap me-3"></i>
+                        Система Управления Деканатом
+                    </h1>
+                    <p class="lead mb-4">
+                        Современная система для управления студентами, преподавателями и учебным процессом
+                    </p>
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <p class="mb-0">
+                                <i class="fas fa-user-tie me-2"></i>
+                                Разработчик: <strong>Abdullayev Ilxomjon Baxtiyorovich</strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-5" id="stats-section">
+        <div class="col-md-3 mb-4">
+            <div class="card stat-card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="stat-icon bg-primary text-white rounded-circle mx-auto mb-3">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3 class="stat-number text-primary mb-2" id="students-count">-</h3>
+                    <p class="card-text text-muted mb-0">Студентов</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-4">
+            <div class="card stat-card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="stat-icon bg-success text-white rounded-circle mx-auto mb-3">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3 class="stat-number text-success mb-2" id="teachers-count">-</h3>
+                    <p class="card-text text-muted mb-0">Преподавателей</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-4">
+            <div class="card stat-card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="stat-icon bg-info text-white rounded-circle mx-auto mb-3">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="stat-number text-info mb-2" id="subjects-count">-</h3>
+                    <p class="card-text text-muted mb-0">Предметов</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3 mb-4">
+            <div class="card stat-card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="stat-icon bg-warning text-white rounded-circle mx-auto mb-3">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="stat-number text-warning mb-2" id="grades-count">-</h3>
+                    <p class="card-text text-muted mb-0">Оценок</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="h3 mb-4 text-center">
+                <i class="fas fa-bolt me-2 text-primary"></i>
+                Быстрые действия
+            </h2>
+        </div>
+        
+        <div class="col-md-6 col-lg-3 mb-4">
+            <a href="/students/new" class="card action-card h-100 text-decoration-none border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="action-icon bg-primary text-white rounded-circle mx-auto mb-3">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h5 class="card-title text-primary">Добавить студента</h5>
+                    <p class="card-text text-muted">Регистрация нового студента в системе</p>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-md-6 col-lg-3 mb-4">
+            <a href="/teachers/new" class="card action-card h-100 text-decoration-none border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="action-icon bg-success text-white rounded-circle mx-auto mb-3">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h5 class="card-title text-success">Добавить преподавателя</h5>
+                    <p class="card-text text-muted">Регистрация нового преподавателя</p>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-md-6 col-lg-3 mb-4">
+            <a href="/subjects/new" class="card action-card h-100 text-decoration-none border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="action-icon bg-info text-white rounded-circle mx-auto mb-3">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h5 class="card-title text-info">Добавить предмет</h5>
+                    <p class="card-text text-muted">Создание нового учебного предмета</p>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-md-6 col-lg-3 mb-4">
+            <a href="/grades/new" class="card action-card h-100 text-decoration-none border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="action-icon bg-warning text-white rounded-circle mx-auto mb-3">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <h5 class="card-title text-warning">Добавить оценку</h5>
+                    <p class="card-text text-muted">Выставление оценки студенту</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row">
+        <div class="col-12">
+            <h2 class="h3 mb-4 text-center">
+                <i class="fas fa-star me-2 text-primary"></i>
+                Возможности системы
+            </h2>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card feature-card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="feature-icon bg-primary text-white rounded-circle mb-3">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h5 class="card-title">База данных SQLite</h5>
+                    <p class="card-text text-muted">
+                        Надежная и быстрая база данных для хранения всей информации о студентах, преподавателях и оценках.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card feature-card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="feature-icon bg-success text-white rounded-circle mb-3">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h5 class="card-title">CRUD операции</h5>
+                    <p class="card-text text-muted">
+                        Полный набор операций: создание, чтение, обновление и удаление записей во всех разделах системы.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card feature-card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="feature-icon bg-info text-white rounded-circle mb-3">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h5 class="card-title">Адаптивный дизайн</h5>
+                    <p class="card-text text-muted">
+                        Современный интерфейс, который отлично работает на всех устройствах - от смартфонов до десктопов.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Load statistics
+fetch('/api/stats')
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById('students-count').textContent = data.students || 0;
+        document.getElementById('teachers-count').textContent = data.teachers || 0;
+        document.getElementById('subjects-count').textContent = data.subjects || 0;
+        document.getElementById('grades-count').textContent = data.grades || 0;
+        
+        // Animate numbers
+        animateNumbers();
+    })
+    .catch(error => {
+        console.error('Ошибка загрузки статистики:', error);
+    });
+
+function animateNumbers() {
+    const numbers = document.querySelectorAll('.stat-number');
+    numbers.forEach(number => {
+        const target = parseInt(number.textContent);
+        let current = 0;
+        const increment = target / 20;
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                current = target;
+                clearInterval(timer);
+            }
+            number.textContent = Math.floor(current);
+        }, 50);
+    });
+}
+</script>
+
+<%- include('partials/footer') %>
