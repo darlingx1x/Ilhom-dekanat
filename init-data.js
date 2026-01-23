@@ -34,6 +34,25 @@ function getSQL(sql, params = []) {
 
 async function initData() {
     try {
+        // Проверяем, есть ли уже данные в базе
+        const existingTeachers = await getSQL('SELECT COUNT(*) as count FROM teachers');
+        if (existingTeachers.count > 0) {
+            console.log('📋 Данные уже существуют в базе данных');
+            
+            // Показываем статистику
+            const studentsCount = await getSQL('SELECT COUNT(*) as count FROM students');
+            const teachersCount = await getSQL('SELECT COUNT(*) as count FROM teachers');
+            const subjectsCount = await getSQL('SELECT COUNT(*) as count FROM subjects');
+            const gradesCount = await getSQL('SELECT COUNT(*) as count FROM grades');
+            
+            console.log('\n📊 Текущая статистика базы данных:');
+            console.log(`👨‍🎓 Студентов: ${studentsCount.count}`);
+            console.log(`👨‍🏫 Преподавателей: ${teachersCount.count}`);
+            console.log(`📚 Предметов: ${subjectsCount.count}`);
+            console.log(`📝 Оценок: ${gradesCount.count}`);
+            
+            return;
+        }
         // Добавляем преподавателей
         const teachers = [
             ['Иванов Иван Иванович', 'Информационные технологии', 'Профессор', 'ivanov@university.edu', '+998 90 123 45 67'],
